@@ -1,0 +1,13 @@
+services:
+  bot:
+    image: qigong-bot:latest
+    container_name: qigong-bot
+    env_file: .env
+    # Long-polling client: outbound only (Telegram + the public backend URL).
+    # No ports, no inbound. Restarts on crash and across host reboots.
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

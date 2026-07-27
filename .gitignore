@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[codz]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.pdm-python
+.env
+
+# Содержит адрес и пользователя прод-сервера — в публичный репозиторий не уходит.
+deploy-bot.ps1

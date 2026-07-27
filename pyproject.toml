@@ -1,0 +1,79 @@
+[project]
+name = "qigong_tgbot"
+version = "0.1.0"
+description = "Telegram bot client for the Qigong school — a thin client of qigong_back."
+authors = [{ name = "Раев Андрей", email = "raev.and007@gmail.com" }]
+requires-python = "==3.14.*"
+readme = "README.md"
+
+dependencies = [
+    "aiogram>=3.26.0",
+    "httpx>=0.28.1",
+    "pydantic>=2.12.5",
+    "pydantic-settings>=2.13.1",
+    "structlog>=25.5.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.1",
+    "ruff>=0.15.6",
+    "pytest>=8.4.0",
+    "pytest-asyncio>=1.0.0",
+]
+
+[tool.pdm.scripts]
+bot = { cmd = "python -m qigong_tgbot", env = { PYTHONPATH = "src" } }
+lint = "ruff check ."
+format = "ruff format ."
+format-check = "ruff format --check ."
+typecheck = "mypy src"
+test = { cmd = "pytest", env = { PYTHONPATH = "src" } }
+check = { composite = ["lint", "format-check", "typecheck", "test"] }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.14"
+plugins = ["pydantic.mypy"]
+strict = true
+mypy_path = "src"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+exclude = [".venv", "__pycache__", ".git", "build", "dist"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "UP",
+    "B",
+    "SIM",
+    "I",
+    "C4",
+    "PTH",
+    "RUF",
+    "D",
+    "ANN",
+    "N",
+    "RET",
+    "TRY",
+    "ARG",
+]
+ignore = ["B008", "D203", "D212", "ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["D", "S101"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pdm]
+distribution = false
